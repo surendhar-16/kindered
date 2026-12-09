@@ -176,7 +176,7 @@ function createRoom(rawCode: string): InternalRoom {
     lanternsLitCount: 0,
     blossomsOpenedCount: 0,
     resonancesCount: 0,
-    quoteIndex: 0,
+    quoteIndex: Math.floor(Math.random() * UPLIFTING_QUOTES.length),
     stage: 0,
     players: new Map(),
     lotuses,
@@ -627,11 +627,8 @@ async function startServer(): Promise<void> {
 
         let quote: string | undefined;
         if (bloomedLotusIds.length > 0 || litLanternIds.length > 0) {
-          const totalMilestones = currentRoom.lanternsLitCount + currentRoom.blossomsOpenedCount;
-          if (totalMilestones > 0 && totalMilestones % 2 === 0) {
-            quote = UPLIFTING_QUOTES[currentRoom.quoteIndex % UPLIFTING_QUOTES.length];
-            currentRoom.quoteIndex += 1;
-          }
+          quote = UPLIFTING_QUOTES[currentRoom.quoteIndex % UPLIFTING_QUOTES.length];
+          currentRoom.quoteIndex += 1;
         }
 
         const rippleMsg: RippleBroadcast = {
