@@ -1,0 +1,6 @@
+{
+  "name": "Stillwater",
+  "description": "A serene cooperative multiplayer koi pond and floating lantern game designed to reduce stress.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
